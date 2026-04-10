@@ -3,24 +3,21 @@ public class HelloApp {
     public static void main(String[] args) {
 
         StringBuilder nameBuilder = new StringBuilder();
+        String name;
 
-        // Default value if no arguments are provided
-        if (args.length == 0) {
-            nameBuilder.append("World");
-        } else {
-            boolean first = true;
-
-            // Loop through all command-line arguments
-            for (String name : args) {
-                if (!first) {
-                    nameBuilder.append(", ");
-                }
-                nameBuilder.append(name);
-                first = false;
-            }
+        // Build string with comma-separated names
+        for (String n : args) {
+            nameBuilder.append(n).append(", ");
         }
 
-        // Print final greeting
-        System.out.println("Hello, " + nameBuilder.toString() + "!");
+        // Remove trailing ", " if names exist
+        if (nameBuilder.length() > 0) {
+            name = nameBuilder.substring(0, nameBuilder.length() - 2);
+        } else {
+            name = "World"; // Default value
+        }
+
+        // Print greeting
+        System.out.println("Hello, " + name + "!");
     }
 }
